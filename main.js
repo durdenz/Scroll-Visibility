@@ -5,12 +5,14 @@ const callback = (entries) => {
         if ( entry.isIntersecting ) {
             console.log(`callback: Ratio = ${entry.intersectionRatio}`);
 
-            if (entry.intersectionRatio == 1 ) { r = "1" } else 
-            if (entry.intersectionRatio >= .75 ) { r = ".75" } else
-            if (entry.intersectionRatio >= .50 ) { r = ".50" } else
-            if (entry.intersectionRatio >= .25 ) { r = ".25" } else
-            if (entry.intersectionRatio >= 0 ) { r = "0" };
-            document.getElementById("visibleAmt").textContent = `Percent Visible: `+r;
+            // if (entry.intersectionRatio == 1 ) { r = "1" } else 
+            // if (entry.intersectionRatio >= .75 ) { r = ".75" } else
+            // if (entry.intersectionRatio >= .50 ) { r = ".50" } else
+            // if (entry.intersectionRatio >= .25 ) { r = ".25" } else
+            // if (entry.intersectionRatio == 0 ) { r = "0" };
+            document.getElementById("visibleAmt").textContent = `Percent Visible: `+(entry.intersectionRatio*100+`%`);
+            // document.getElementById("visibleAmt").textContent = `Percent Visible: `+(r*100+`%`);
+
             };
     });
 };
