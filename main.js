@@ -1,24 +1,17 @@
 const callback = (entries) => {
     entries.forEach((entry) => {
-        let r = 0;
+        let r, v = 0;
 
         if ( entry.isIntersecting ) {
             console.log(`callback: Ratio = ${entry.intersectionRatio}`);
-
-            // if (entry.intersectionRatio == 1 ) { r = "1" } else 
-            // if (entry.intersectionRatio >= .75 ) { r = ".75" } else
-            // if (entry.intersectionRatio >= .50 ) { r = ".50" } else
-            // if (entry.intersectionRatio >= .25 ) { r = ".25" } else
-            // if (entry.intersectionRatio == 0 ) { r = "0" };
-            document.getElementById("visibleAmt").textContent = `Percent Visible: `+(entry.intersectionRatio*100+`%`);
-            // document.getElementById("visibleAmt").textContent = `Percent Visible: `+(r*100+`%`);
-
-            };
+            v = entry.intersectionRatio*100;
+        } else { v = 0 };
+        document.getElementById("visibleAmt").textContent = `Percent Visible: `+v+`%`;
     });
 };
 
 const options = {
-    threshold: [0, .25, .50, .75, 1],
+    threshold: [0.01,.1,.2,.3,.4,.5,.6,.7,.8,.9,1],
 };
 
 const target = document.getElementById("divObs");
